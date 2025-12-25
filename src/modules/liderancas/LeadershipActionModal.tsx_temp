@@ -1,0 +1,13 @@
+                    </motion.div>
+                </div>
+            )}
+            <FeedbackModal
+                isOpen={showMsgModal}
+                onClose={() => setShowMsgModal(false)}
+                title={modalConfig.title}
+                message={modalConfig.message}
+                type={modalConfig.type}
+            />
+        </AnimatePresence>
+    );
+};

@@ -1,0 +1,56 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper function to check if user is admin
+    function isAdmin() {
+      return request.auth != null && 
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    // Perfil do Usuário
+    match /users/{userId} {
+      allow read: if request.auth != null && (request.auth.uid == userId || isAdmin());
+      allow write: if request.auth != null && (request.auth.uid == userId || isAdmin());
+    }
+    
+    // Configurações do App
+    match /app-config/{config} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Dados do TSE (Coleções de Referência - Públicas)
+    match /tse-politicos/{politico} { allow read: if true; }
+    match /tse-votos-detalhe/{voto} { allow read: if true; }
+    match /tse-municipios/{mun} { allow read: if true; }
+    match /tse-partidos/{partido} { allow read: if true; }
+    match /tse-anos-eleicoes/{ano} { allow read: if true; }
+    match /tse-estados/{estado} { allow read: if true; }
+    match /politicos/{politico} { allow read: if true; }
+    match /votacao_escola/{votacao} { allow read: if true; }
+
+    // Estratégias e Planejamento
+    match /estrategias/{stratId} {
+      allow read, write: if request.auth != null && (resource == null || resource.data.userId == request.auth.uid || isAdmin());
+      allow create: if request.auth != null && (request.resource.data.userId == request.auth.uid || isAdmin());
+    }
+
+    // Lideranças e Equipe
+    match /liderancas/{leaderId} {
+      allow read, write: if request.auth != null && (resource == null || resource.data.userId == request.auth.uid || isAdmin());
+      allow create: if request.auth != null && (request.resource.data.userId == request.auth.uid || isAdmin());
+    }
+
+    // Metas de Votação
+    match /goals/{goalId} {
+      allow read, write: if request.auth != null && (resource == null || resource.data.userId == request.auth.uid || isAdmin());
+      allow create: if request.auth != null && (request.resource.data.userId == request.auth.uid || isAdmin());
+    }
+    
+    // Chats de IA
+    match /chats/{chat} {
+      allow read, write: if request.auth != null;
+    }
+  }
+}

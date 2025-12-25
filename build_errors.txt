@@ -1,0 +1,31 @@
+
+> tse-political-data-strategy@0.0.0 build
+> tsc -b && vite build
+
+src/modules/estrategia/ComparisonDashboard.tsx(3,219): error TS6133: 'TrendingUp' is declared but its value is never read.
+src/modules/estrategia/ComparisonDashboard.tsx(3,231): error TS6133: 'ChevronRight' is declared but its value is never read.
+src/modules/estrategia/ComparisonDashboard.tsx(39,12): error TS6133: 'isAISectionOpen' is declared but its value is never read.
+src/modules/estrategia/ComparisonDashboard.tsx(853,11): error TS6133: 'handleRequestAiConsultancy' is declared but its value is never read.
+src/modules/estrategia/ComparisonDashboard.tsx(880,11): error TS6133: 'handleWizardAnalysis' is declared but its value is never read.
+src/modules/estrategia/ComparisonDashboard.tsx(992,11): error TS6133: 'ai' is declared but its value is never read.
+src/modules/estrategia/MunicipalDetailView.tsx(3,10): error TS6133: 'MapPin' is declared but its value is never read.
+src/modules/estrategia/MunicipalDetailView.tsx(3,18): error TS6133: 'TrendingUp' is declared but its value is never read.
+src/modules/estrategia/MunicipalDetailView.tsx(3,37): error TS6133: 'Target' is declared but its value is never read.
+src/modules/estrategia/MunicipalDetailView.tsx(3,90): error TS6133: 'BarChart3' is declared but its value is never read.
+src/modules/estrategia/MunicipalDetailView.tsx(3,101): error TS6133: 'AlertCircle' is declared but its value is never read.
+src/modules/estrategia/MunicipalDetailView.tsx(4,34): error TS6196: 'ZoneStrategy' is declared but never used.
+src/modules/estrategia/MunicipalDetailView.tsx(4,48): error TS6196: 'SchoolStrategy' is declared but never used.
+src/modules/estrategia/MunicipalDetailView.tsx(20,5): error TS6133: 'onAssignZoneLeader' is declared but its value is never read.
+src/modules/estrategia/MunicipalDetailView.tsx(22,5): error TS6133: 'onUpdateMeta' is declared but its value is never read.
+src/modules/estrategia/MunicipalDetailView.tsx(25,12): error TS6133: 'showMetaModal' is declared but its value is never read.
+src/modules/estrategia/MunicipalDetailView.tsx(25,27): error TS6133: 'setShowMetaModal' is declared but its value is never read.
+src/modules/estrategia/MunicipalNavigator.tsx(3,26): error TS6133: 'TrendingUp' is declared but its value is never read.
+src/modules/estrategia/MunicipalNavigator.tsx(3,38): error TS6133: 'TrendingDown' is declared but its value is never read.
+src/modules/estrategia/MunicipalNavigator.tsx(3,52): error TS6133: 'Target' is declared but its value is never read.
+src/modules/estrategia/MunicipalNavigator.tsx(3,81): error TS6133: 'Filter' is declared but its value is never read.
+src/modules/estrategia/MunicipalNavigator.tsx(21,5): error TS6133: 'comparisonCandidates' is declared but its value is never read.
+src/modules/goals/GoalManager.tsx(3,109): error TS6133: 'LayoutGrid' is declared but its value is never read.
+src/modules/goals/GoalManager.tsx(3,121): error TS6133: 'Calendar' is declared but its value is never read.
+src/modules/goals/GoalManager.tsx(3,145): error TS6133: 'ChevronDown' is declared but its value is never read.
+src/services/strategy/municipalStrategyService.ts(257,47): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{ high: number; medium: number; low: number; }'.
+src/services/strategy/municipalStrategyService.ts(257,75): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{ high: number; medium: number; low: number; }'.
