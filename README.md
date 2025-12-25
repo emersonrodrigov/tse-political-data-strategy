@@ -1,73 +1,64 @@
-# React + TypeScript + Vite
+# Hub Gabinete - IA | TSE Political Data Strategy
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Sistema avançado de análise tática e estratégia política baseado em dados do TSE e integração em tempo real com o ecossistema Hub Gabinete.
 
-Currently, two official plugins are available:
+## 🚀 Tecnologias
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **Frontend**: React (v18) + TypeScript + Vite
+- **Styling**: TailwindCSS + Framer Motion (Animações Premium)
+- **Backend**: Firebase (Hosting, Firestore, Cloud Functions)
+- **IA**: Google Gemini Pro (Estrategista Político Sênior)
+- **Integração**: Hub Gabinete - IA (Base44) para gestão de lideranças e metas.
 
-## React Compiler
+## 🛠️ Instalação e Desenvolvimento
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+1. **Clonar o repositório**:
+   ```bash
+   git clone https://github.com/Gabinete-IA/tse-political-data-strategy.git
+   cd tse-political-data-strategy
+   ```
 
-## Expanding the ESLint configuration
+2. **Instalar dependências**:
+   ```bash
+   npm install
+   ```
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+3. **Configurar Variáveis de Ambiente**:
+   Crie um arquivo `.env` baseado no `.env.example` com suas chaves do Firebase e Gemini.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+4. **Executar em modo dev**:
+   ```bash
+   npm run dev
+   ```
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## 📦 Deploy
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### Automático (CI/CD)
+O projeto está configurado com **GitHub Actions**. Qualquer push para a branch `main` dispara o deploy automático para o Firebase.
+
+**Requisito**: Configurar as `Secrets` no GitHub conforme detalhado no arquivo [deploy.md](.agent/workflows/deploy.md).
+
+### Manual
+Utilize o script de deploy padronizado:
+```bash
+./deploy.sh
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## 🔑 Utilitários
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### Geração de Token para CI
+Para configurar o `FIREBASE_TOKEN` no GitHub Actions, utilize nosso script facilitador:
+```bash
+./generate-fb-token.sh
 ```
+
+## 📄 Estrutura de Documentação (Agent Workflows)
+
+O projeto utiliza fluxos de trabalho especializados localizados em `.agent/workflows/`:
+- `deploy.md`: Procedimentos detalhados de deploy e segredos.
+- `base44-integration.md`: Guia de integração com o Hub Gabinete.
+- `ui-standards.md`: Padrões estéticos e de experiência do usuário.
+- `ai-strategy-prompt.md`: Engenharia de prompt para o estrategista IA.
+
+---
+© 2024 Hub Gabinete - IA. Todos os direitos reservados.
