@@ -6,6 +6,9 @@
         {
             "source": "functions",
             "codebase": "default",
+            "predeploy": [
+                "npm --prefix \"$RESOURCE_DIR\" run build"
+            ],
             "ignore": [
                 "node_modules",
                 ".git",
@@ -18,6 +21,7 @@
     ],
     "hosting": {
         "public": "dist",
+        "predeploy": "npm run build",
         "ignore": [
             "firebase.json",
             "**/.*",
